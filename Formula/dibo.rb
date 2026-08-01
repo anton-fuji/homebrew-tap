@@ -1,8 +1,8 @@
 class Dibo < Formula
   desc "A CLI tool for generating .dockerignore files from templates"
   homepage "https://github.com/anton-fuji/dibo"
-  url "https://github.com/anton-fuji/dibo/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "a873caea5cc1127bd8f6911f0f51cfcc80b60440ab0df61bf97259ae34b44dc3"
+  url "https://github.com/anton-fuji/dibo/archive/refs/tags/v0.4.1.tar.gz"
+  sha256 "20bbc30db54d8e9aaca6ef61effd5f912c54c26d12d58970f8fa117592771fe8"
   license "MIT"
 
   depends_on "go" => :build
