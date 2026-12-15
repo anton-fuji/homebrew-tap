@@ -1,0 +1,45 @@
+name: Update ghatop
+run-name: Update ghatop to ${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published ghatop version (vMAJOR.MINOR.PATCH)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-ghatop
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Verify the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          repo=anton-fuji/ghatop
+          gh release view "$VERSION" -R "$repo" --json tagName,isDraft,isPrerelease |
+            jq -e --arg v "$VERSION" '.tagName == $v and (.isDraft | not) and (.isPrerelease | not)'
+          gh release download "$VERSION" -R "$repo" -D "$RUNNER_TEMP" -p checksums.txt -p '*.tar.gz'
+          python3 scripts/ghatop.py "$VERSION" "$RUNNER_TEMP"
+          ruby -c Formula/ghatop.rb
+      - name: Update only the ghatop formula
+        run: |
+          git add Formula/ghatop.rb
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Update ghatop to $VERSION"
+          git push origin HEAD:main
