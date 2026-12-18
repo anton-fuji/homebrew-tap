@@ -1,7 +1,7 @@
 class Ghatop < Formula
   desc "Monitor GitHub Actions and inspect CI failures in the terminal"
   homepage "https://github.com/anton-fuji/ghatop"
-  version "0.1.3"
+  version "0.1.4"
   license "MIT"
 
   head do
@@ -13,25 +13,25 @@ class Ghatop < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/anton-fuji/ghatop/releases/download/v0.1.3/ghatop_v0.1.3_darwin_arm64.tar.gz"
-      sha256 "a10167ae539b78da42c2ecba98c434111ad721c77c5dd13e058163ba611a5422"
+      url "https://github.com/anton-fuji/ghatop/releases/download/v0.1.4/ghatop_v0.1.4_darwin_arm64.tar.gz"
+      sha256 "94585faecbcec5ea0cf44fd1348790853c86c56e82bf6ea0f40fdd8a18d5e543"
     end
 
     on_intel do
-      url "https://github.com/anton-fuji/ghatop/releases/download/v0.1.3/ghatop_v0.1.3_darwin_amd64.tar.gz"
-      sha256 "89b91784aad9d835e02d384d75cc721858fe120b995963940a3186dc6f3aaae0"
+      url "https://github.com/anton-fuji/ghatop/releases/download/v0.1.4/ghatop_v0.1.4_darwin_amd64.tar.gz"
+      sha256 "500f1dabe9083e7223a8ccd8f905231e24a24f7579e44c780d83184abf1deafd"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/anton-fuji/ghatop/releases/download/v0.1.3/ghatop_v0.1.3_linux_arm64.tar.gz"
-      sha256 "f22da780c9cb5ce6b6028d7076f856fe58ca3489324a71284920f2a2fa301912"
+      url "https://github.com/anton-fuji/ghatop/releases/download/v0.1.4/ghatop_v0.1.4_linux_arm64.tar.gz"
+      sha256 "5422bc75733df0edd85b9bdf8acab5aaa0d4bfa2ea99b0e52708545226ba260a"
     end
 
     on_intel do
-      url "https://github.com/anton-fuji/ghatop/releases/download/v0.1.3/ghatop_v0.1.3_linux_amd64.tar.gz"
-      sha256 "abf241901dec95fe1d8f3a701bf5b8f7c78b63c3e5758ed45cac2053021eed39"
+      url "https://github.com/anton-fuji/ghatop/releases/download/v0.1.4/ghatop_v0.1.4_linux_amd64.tar.gz"
+      sha256 "30aee95d92a24c535cbe4a762e38a515f119b6b0a9cf796bbb5f3cbeaff24cfd"
     end
   end
 
